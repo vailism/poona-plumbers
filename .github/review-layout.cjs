@@ -1,5 +1,5 @@
 const { chromium } = require('playwright-core');
-const { mkdirSync, readFileSync } = require('node:fs');
+const { mkdirSync } = require('node:fs');
 const assert = require('node:assert/strict');
 
 async function review(browser, width, height) {
@@ -13,7 +13,10 @@ async function review(browser, width, height) {
   const errors = [];
   page.on('pageerror', error => errors.push(error.message));
   await page.goto('http://127.0.0.1:8080');
-  await page.evaluate(() => document.fonts.ready);
+  await page.evaluate(() => {
+    window.sendToGoogleSheet = payload => { window.reviewPayload = payload; };
+    return document.fonts.ready;
+  });
   const capture = async (name, selector) => {
     if (selector) await page.locator(selector).evaluate(el => el.scrollIntoView({block: 'start', behavior: 'instant'}));
     await page.screenshot({path: 'screenshots/' + width + '-' + name + '.png', animations: 'disabled'});
@@ -60,29 +63,25 @@ async function review(browser, width, height) {
   await page.locator('#bookingStep3 .btn-wizard-confirm').click();
   const url = new URL(await page.evaluate(() => window.reviewHandoff));
   assert.equal(url.origin + url.pathname, 'https://wa.me/917030009191');
-  assert.ok(url.searchParams.get('text').includes(schedule));
+  const payload = await page.evaluate(() => window.reviewPayload);
+  assert.equal(payload.schedule, schedule);
+  assert.equal(payload.customerPhone, '9000000000');
+  assert.equal(payload.service, 'Wash Basin Installation & Repair');
+  assert.equal(payload.status, 'Confirmed');
+  assert.equal(url.searchParams.get('text'), [
+    '🔧 *Poona Plumbers - Direct Booking Request (' + payload.bookingId + ')*',
+    '',
+    '👤 *Customer:* Review Fixture',
+    '📞 *Phone:* 9000000000',
+    '🛠️ *Service:* Wash Basin Installation & Repair',
+    '📅 *Schedule:* ' + schedule,
+    '🏠 *Property:* Residential',
+    '📍 *Address:* Will share location on WhatsApp, ' + payload.locality,
+    '',
+    '_Please confirm technician dispatch. Thank you!_'
+  ].join('\n'));
   await capture('handoff', '#bookingSuccessCard');
   assert.deepEqual(errors, []);
-  // Compact visual proofs in the job log accompany the full-resolution artifact.
-  for (const names of [['home', 'services', 'work'], ['calculator', 'visit', 'review', 'handoff']]) {
-    const frames = names.map(name => readFileSync('screenshots/' + width + '-' + name + '.png').toString('base64'));
-    const preview = await page.evaluate(async frames => {
-      const canvas = document.createElement('canvas');
-      const images = await Promise.all(frames.map(src => new Promise(resolve => {
-        const img = new Image();
-        img.onload = () => resolve(img);
-        img.src = 'data:image/png;base64,' + src;
-      })));
-      const thumbWidth = Math.min(480, images[0].width);
-      const thumbHeight = Math.round(thumbWidth * images[0].height / images[0].width);
-      canvas.width = images.length * thumbWidth;
-      canvas.height = thumbHeight;
-      images.forEach((img, i) => canvas.getContext('2d').drawImage(img, i * thumbWidth, 0, thumbWidth, thumbHeight));
-      return canvas.toDataURL('image/jpeg', .64).split(',')[1];
-    }, frames);
-    const key = width + '-' + names[0];
-    for (const chunk of preview.match(/.{1,2000}/g)) console.log('VISUAL ' + key + ' ' + chunk);
-  }
   await context.close();
 }
 
@@ -90,18 +89,6 @@ async function review(browser, width, height) {
   mkdirSync('screenshots', {recursive: true});
   const browser = await chromium.launch({executablePath: '/usr/bin/google-chrome', args: ['--no-sandbox']});
   try {
-    const live = await browser.newPage();
-    try {
-      const response = await live.goto('https://poonaplumber.com/', {waitUntil: 'domcontentloaded', timeout: 12000});
-      console.log('Live reference', response.status(), await live.title(), await live.locator('h1').allTextContents());
-      await live.screenshot({path: 'screenshots/live-reference.png', timeout: 5000});
-      const picture = await live.screenshot({type:'jpeg',quality:35,timeout:5000});
-      for (const chunk of picture.toString('base64').match(/.{1,2000}/g)) console.log('VISUAL live ' + chunk);
-    } catch (error) {
-      console.log('Live reference unavailable', error.message);
-    } finally {
-      await live.close();
-    }
     for (const [width, height] of [[360,800], [820,1180], [1440,960]]) await review(browser, width, height);
   } finally {
     await browser.close();
