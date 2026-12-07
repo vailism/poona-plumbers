@@ -5,10 +5,7 @@ const SERVICES = [
     category: 'tap',
     categoryName: 'Tap & Faucet',
     image: 'images/tap-faucet-repair-v2.webp',
-    rating: 4.88,
-    reviews: 1420,
     price: 149,
-    originalPrice: 249,
     duration: '30 mins',
     desc: 'Fix dripping taps, loose handles, low flow, and leaking wall mixer valves with warranty.',
     included: [
@@ -27,10 +24,7 @@ const SERVICES = [
     category: 'bathroom',
     categoryName: 'Bathroom Plumbing',
     image: 'images/wash-basin-repair.webp',
-    rating: 4.85,
-    reviews: 980,
     price: 299,
-    originalPrice: 449,
     duration: '60 mins',
     desc: 'Mounting of pedestal, table-top, or counter basins with waste coupling and bottle trap alignment.',
     included: [
@@ -49,10 +43,7 @@ const SERVICES = [
     category: 'leakage',
     categoryName: 'Pipe Leakage',
     image: 'images/leakage.webp',
-    rating: 4.92,
-    reviews: 2150,
     price: 249,
-    originalPrice: 399,
     duration: '45 mins',
     desc: 'Acoustic inspection and pinpoint fix for concealed wall pipes, diverter drips, and floor trap seepage.',
     included: [
@@ -70,11 +61,8 @@ const SERVICES = [
     name: 'Motorized Drain Cleaning',
     category: 'drain',
     categoryName: 'Drain Cleaning',
-    image: 'https://images.unsplash.com/photo-1585704032915-c3400ca199e7?auto=format&fit=crop&w=600&q=80',
-    rating: 4.89,
-    reviews: 1870,
+    image: 'images/sink.webp',
     price: 199,
-    originalPrice: 349,
     duration: '45 mins',
     desc: 'High-speed motorized snake clearance for choked bathroom drains, balconies, and floor gullies.',
     included: [
@@ -93,10 +81,7 @@ const SERVICES = [
     category: 'bathroom',
     categoryName: 'Bathroom Plumbing',
     image: 'images/shower-and-diverter.webp',
-    rating: 4.86,
-    reviews: 760,
     price: 349,
-    originalPrice: 499,
     duration: '60 mins',
     desc: 'Fit overhead rain showers, handheld showers, multi-flow panels, and concealed diverter plates.',
     included: [
@@ -114,11 +99,8 @@ const SERVICES = [
     name: 'Water Tank Deep Scrub & Cleaning',
     category: 'tank',
     categoryName: 'Water Tank',
-    image: 'https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=600&q=80',
-    rating: 4.94,
-    reviews: 3120,
+    image: 'images/plumbing-consultation.webp',
     price: 499,
-    originalPrice: 799,
     duration: '90 mins',
     desc: 'Multi-stage de-sludging, motorized high-pressure scrubbing, and antibacterial sanitization.',
     included: [
@@ -137,10 +119,7 @@ const SERVICES = [
     category: 'heater',
     categoryName: 'Water Heater',
     image: 'images/water-heater-repair-services.webp',
-    rating: 4.91,
-    reviews: 1640,
     price: 349,
-    originalPrice: 549,
     duration: '60 mins',
     desc: 'Heating coil descaling, thermostat testing, safety valve replacement, and braided pipe leak fix.',
     included: [
@@ -159,10 +138,7 @@ const SERVICES = [
     category: 'kitchen',
     categoryName: 'Kitchen Plumbing',
     image: 'images/sink.webp',
-    rating: 4.87,
-    reviews: 1150,
     price: 249,
-    originalPrice: 399,
     duration: '45 mins',
     desc: 'Sink coupling replacement, anti-foul trap installation, and grease blockage clearance.',
     included: [
@@ -181,10 +157,7 @@ const SERVICES = [
     category: 'bathroom',
     categoryName: 'Bathroom Plumbing',
     image: 'images/jet-spray-repair.webp',
-    rating: 4.88,
-    reviews: 1980,
     price: 199,
-    originalPrice: 349,
     duration: '45 mins',
     desc: 'Fix continuous flush tank overflow, broken flush levers, dual-flush valves, and leaking health faucets.',
     included: [
@@ -202,15 +175,12 @@ const SERVICES = [
     name: '24/7 Emergency Burst Pipe Clamp',
     category: 'emergency',
     categoryName: 'Emergency Plumbing',
-    image: 'https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?auto=format&fit=crop&w=600&q=80',
-    rating: 4.96,
-    reviews: 1540,
+    image: 'images/plumbing-consultation.webp',
     price: 349,
-    originalPrice: 499,
     duration: '30 mins',
     desc: 'Immediate emergency dispatch across Pune to stop major pipe bursts, valve blowouts, and severe flooding.',
     included: [
-      'Rapid arrival within 30-45 minutes in Pune',
+      'Dispatch confirms the arrival window by phone',
       'Main water supply isolation',
       'Emergency pipe split clamp / quick-joint replacement',
       'Water damage mitigation advice'
@@ -224,11 +194,8 @@ const SERVICES = [
     name: 'Custom Plumbing Request & Consultation',
     category: 'custom',
     categoryName: 'Custom Solution',
-    image: 'https://images.unsplash.com/photo-1607472586893-edb57bdc0e39?auto=format&fit=crop&w=600&q=80',
-    rating: 4.97,
-    reviews: 640,
+    image: 'images/plumbing-consultation.webp',
     price: 99,
-    originalPrice: 199,
     duration: '45 mins',
     desc: 'Bespoke diagnostic visit and technical consultation for unique or unlisted plumbing requirements across Pune.',
     included: [
@@ -255,7 +222,6 @@ let activeLocation = localStorage.getItem('pp_loc') || 'Koregaon Park, Pune';
 let selectedDate = 'Tomorrow';
 let selectedTime = '12:00 PM - 03:00 PM';
 let selectedPropType = 'Residential';
-let countersAnimated = false;
 let selectedCalcItems = new Set(['tap-repair', 'drain-cleaning']);
 const GOOGLE_SHEET_WEBHOOK_URL = '';
 
@@ -270,99 +236,89 @@ const PUNE_HUBS = {
     name: 'Baner & Balewadi Hub',
     shortName: 'Baner',
     sub: 'High-rise societies, modern conceal diverters, booster pump maintenance & sensor tap servicing.',
-    arrival: '20-25 Min',
     societies: 'Pan Card Club Rd, Baner-Pashan Link Rd, Rohan Leher, Palladio, Supreme Amadore, VTP Sierra.',
     services: 'Grohe & Jaquar concealed thermostatic diverters, pressure boosting systems, kitchen sink waste couplings.',
-    plumbers: '4 Licensed Plumbers with fully stocked mobile vans (o-rings, spindles, PPR pipes, drain snakes).',
-    emergency: 'Direct patch to on-call Baner plumber: <a href="tel:7030009191" style="color: var(--black); font-weight: 700;">+91 70300 09191</a>',
+    emergency: 'Call the Pune team <a href="tel:7030009191" style="color: var(--black); font-weight: 700;">+91 70300 09191</a>',
     waText: 'Hello Poona Plumbers, I need an emergency technician in Baner / Balewadi'
   },
   'kothrud': {
     name: 'Kothrud & Karve Nagar Hub',
     shortName: 'Kothrud',
     sub: 'Old bungalow re-piping, heritage society GI to CPVC upgrades, overhead Sintex tank cleaning.',
-    arrival: '20-30 Min',
     societies: 'Paud Road, Ideal Colony, Mayur Colony, Dahanukar Colony, Cummins College Rd, Gujrat Colony.',
     services: 'Wall-crack leak detection, overhead float valve replacement, motorized borewell line fixes.',
-    plumbers: '3 Senior Master Plumbers with heavy pipe cutters, threading machines & hydro-pressure pumps.',
-    emergency: 'Direct patch to on-call Kothrud plumber: <a href="tel:7030009191" style="color: var(--black); font-weight: 700;">+91 70300 09191</a>',
+    emergency: 'Call the Pune team <a href="tel:7030009191" style="color: var(--black); font-weight: 700;">+91 70300 09191</a>',
     waText: 'Hello Poona Plumbers, I need a plumber in Kothrud / Karve Nagar'
   },
   'hinjewadi': {
     name: 'Hinjewadi IT Park Hub',
     shortName: 'Hinjewadi',
     sub: 'Phase 1, 2 & 3 tech campuses, township high-rises, RO water purifier & instant geyser connections.',
-    arrival: '25-35 Min',
     societies: 'Megapolis, Blue Ridge, Life Republic, Godrej 24, Joyville, Rama Fusion Towers, Phase 1 Maan Rd.',
     services: 'RO membrane flushing, geyser heating element replacement, washing machine inlet/outlet lines.',
-    plumbers: '5 Mobile Techs equipped for gated high-rises with security badges and standard safety kit.',
-    emergency: 'Direct patch to on-call Hinjewadi plumber: <a href="tel:7030009191" style="color: var(--black); font-weight: 700;">+91 70300 09191</a>',
+    emergency: 'Call the Pune team <a href="tel:7030009191" style="color: var(--black); font-weight: 700;">+91 70300 09191</a>',
     waText: 'Hello Poona Plumbers, I need a technician in Hinjewadi Phase 1/2/3'
   },
   'wakad': {
     name: 'Wakad & Pimple Saudagar Hub',
     shortName: 'Wakad',
     sub: 'Modern residential towers, commode jet spray fixes, dual-flush cistern repairs, kitchen blockages.',
-    arrival: '20-25 Min',
     societies: 'Dutta Mandir Rd, Kaspate Wasti, Kunal Icon Rd, Roseland Residency, Park Royale, Signature Park.',
     services: 'Parryware & Hindware flush valves, kitchen sink siphon bottlenecks, motorized drain snakes.',
-    plumbers: '4 Certified Technicians on patrol along Mumbai-Pune highway corridor.',
-    emergency: 'Direct patch to on-call Wakad plumber: <a href="tel:7030009191" style="color: var(--black); font-weight: 700;">+91 70300 09191</a>',
+    emergency: 'Call the Pune team <a href="tel:7030009191" style="color: var(--black); font-weight: 700;">+91 70300 09191</a>',
     waText: 'Hello Poona Plumbers, I need a plumbing technician in Wakad / Pimple Saudagar'
   },
   'koregaon-park': {
     name: 'Koregaon Park & KP Hub',
     shortName: 'Koregaon Park',
     sub: 'Luxury villas, European designer bath suites, water softener plants & high-flow rain showers.',
-    arrival: '15-25 Min',
     societies: 'North Main Rd, Lane 5 to 7, South Main Rd, Ganga Orchard, Atur Park, Vascon Windermere.',
     services: 'Kohler & Hansgrohe ceramic discs, jacuzzi lines, central hot-water circulation loops.',
-    plumbers: '3 Premium Fixture Specialists trained on luxury German & American bathroom fittings.',
-    emergency: 'Direct patch to on-call KP plumber: <a href="tel:7030009191" style="color: var(--black); font-weight: 700;">+91 70300 09191</a>',
+    emergency: 'Call the Pune team <a href="tel:7030009191" style="color: var(--black); font-weight: 700;">+91 70300 09191</a>',
     waText: 'Hello Poona Plumbers, I need a plumber in Koregaon Park'
   },
   'viman-nagar': {
     name: 'Viman Nagar & Kharadi Hub',
     shortName: 'Viman Nagar',
     sub: 'Airport corridor & EON Free Zone, rental tenant moves, instant fixture repair, leakage arrest.',
-    arrival: '20-30 Min',
     societies: 'Clover Park, Mistas, Ganga Constella, Marvel Cerise, World Trade Center Kharadi, Forest County.',
     services: 'Balcony drainage clearing, tap washer replacement, basin bottle trap cleaning, water meter fitting.',
-    plumbers: '4 Licensed Plumbers available 24/7 for emergency tenant plumbing.',
-    emergency: 'Direct patch to on-call Viman Nagar plumber: <a href="tel:7030009191" style="color: var(--black); font-weight: 700;">+91 70300 09191</a>',
+    emergency: 'Call the Pune team <a href="tel:7030009191" style="color: var(--black); font-weight: 700;">+91 70300 09191</a>',
     waText: 'Hello Poona Plumbers, I need a plumber in Viman Nagar / Kharadi'
   },
   'aundh': {
     name: 'Aundh & Pashan Hub',
     shortName: 'Aundh',
     sub: 'Established residential societies, main pipeline pressure regulators, underground sump motor fixes.',
-    arrival: '20-25 Min',
     societies: 'DP Road, Sindh Society, Anand Park, Medipoint Hospital lane, Pashan Lake Rd, Abhimanshree.',
     services: 'Submersible sump pumps, non-return check valves, main water line gate valves, PPR hot lines.',
-    plumbers: '3 Senior Mechanics with heavy plumbing equipment and diagnostic cameras.',
-    emergency: 'Direct patch to on-call Aundh plumber: <a href="tel:7030009191" style="color: var(--black); font-weight: 700;">+91 70300 09191</a>',
+    emergency: 'Call the Pune team <a href="tel:7030009191" style="color: var(--black); font-weight: 700;">+91 70300 09191</a>',
     waText: 'Hello Poona Plumbers, I need a technician in Aundh / Pashan'
   },
   'magarpatta': {
     name: 'Magarpatta & Hadapsar Hub',
     shortName: 'Magarpatta',
     sub: 'Cybercity IT township, Amanora Park Town, mega-gated societies & commercial plumbing.',
-    arrival: '25-35 Min',
     societies: 'Amanora Future Towers, Roystonea, Jasminium, Cosmos, SP Infocity, Magarpatta Sector 1-12.',
     services: 'High-rise main line descaling, commercial urinal flush sensors, kitchen grease trap clearing.',
-    plumbers: '4 Industrial & Domestic Plumbers stationed right at Magarpatta South Gate.',
-    emergency: 'Direct patch to on-call Magarpatta plumber: <a href="tel:7030009191" style="color: var(--black); font-weight: 700;">+91 70300 09191</a>',
+    emergency: 'Call the Pune team <a href="tel:7030009191" style="color: var(--black); font-weight: 700;">+91 70300 09191</a>',
     waText: 'Hello Poona Plumbers, I need a plumber in Magarpatta City / Amanora'
   }
 };
 
 document.addEventListener('DOMContentLoaded', () => {
   renderLocation();
+  const more = document.querySelector('.nav-more details');
+  document.addEventListener('click', event => {
+    if (!more.contains(event.target) || event.target.closest('.nav-more-list a')) more.open = false;
+  });
   initCategories();
+  document.getElementById('serviceSort').addEventListener('change', sortServices);
+  document.getElementById('bookServiceSelect').addEventListener('change', updateVisitSummary);
   initSearch();
   initAutocomplete();
   initDateChips();
-  initBookingForm();
+
   initFaq();
   initScrollEffects();
   initServiceButtons();
@@ -409,30 +365,15 @@ function renderLocation() {
 }
 
 function setServiceMode(mode) {
-  const stdBtn = document.getElementById('modeStandardBtn');
-  const emgBtn = document.getElementById('modeEmergencyBtn');
-  const banner = document.getElementById('emergencyBanner');
-  const heading = document.getElementById('heroHeading');
-  const subtitle = document.getElementById('heroSubtitle');
-
-  if (mode === 'emergency') {
-    if (stdBtn) stdBtn.classList.remove('active');
-    if (emgBtn) emgBtn.classList.add('active');
-    if (banner) banner.classList.add('active');
-    if (heading) heading.textContent = '⚡ 30-Minute Priority Emergency Plumbing Dispatch';
-    if (subtitle) subtitle.textContent = 'Rapid-response isolation vans stationed in Koregaon Park, Baner, Kothrud & Hinjewadi. Guaranteed doorstep arrival under 30–45 mins.';
-    selectedCategory = 'emergency';
-    document.querySelectorAll('.category-pill').forEach(p => p.classList.toggle('active', p.dataset.category === 'emergency'));
-    filterServices();
-    scrollToServices();
-  } else {
-    if (stdBtn) stdBtn.classList.add('active');
-    if (emgBtn) emgBtn.classList.remove('active');
-    if (banner) banner.classList.remove('active');
-    if (heading) heading.textContent = 'Professional Plumbing Services. Booked in Minutes.';
-    if (subtitle) subtitle.textContent = 'Discover trusted plumbing professionals for your home. Transparent pricing, convenient scheduling, and quality service at your doorstep across Pune.';
-    resetSearch();
-  }
+  const emergency = mode === 'emergency';
+  document.getElementById('modeStandardBtn').classList.toggle('active', !emergency);
+  document.getElementById('modeEmergencyBtn').classList.toggle('active', emergency);
+  document.getElementById('modeStandardBtn').setAttribute('aria-pressed', String(!emergency));
+  document.getElementById('modeEmergencyBtn').setAttribute('aria-pressed', String(emergency));
+  document.getElementById('emergencyBanner').classList.toggle('active', emergency);
+  resetSearch();
+  selectedCategory = emergency ? 'emergency' : 'all';
+  filterServices();
 }
 
 function scrollToServices() {
@@ -458,47 +399,38 @@ function initServiceButtons() {
   });
 }
 
+function matchesService(service, query) {
+  const card = document.querySelector('#servicesGrid [data-id="' + service.id + '"]');
+  const keywords = [service.name, service.categoryName, service.desc, card.dataset.search].join(' ').toLowerCase();
+  return (selectedCategory === 'all' || service.category === selectedCategory)
+    && query.toLowerCase().trim().split(/\s+/).every(word => keywords.includes(word));
+}
+
 function filterServices() {
-  const cards = document.querySelectorAll('#servicesGrid .uc-card');
-  const q = searchQuery.toLowerCase().trim();
-  let visibleCount = 0;
-
-  cards.forEach(card => {
-    const cardCat = card.dataset.category;
-    const cardSearch = (card.dataset.search || '') + ' ' + (card.querySelector('.uc-card-title')?.textContent || '') + ' ' + (card.querySelector('.uc-custom-title')?.textContent || '');
-    const isCustom = card.classList.contains('uc-card-custom');
-    const matchesCat = (selectedCategory === 'all' || cardCat === selectedCategory || (isCustom && (selectedCategory === 'all' || selectedCategory === 'custom')));
-    const matchesQuery = (q === '' || cardSearch.toLowerCase().includes(q));
-
-    const wasHidden = card.style.display === 'none';
-    if (matchesCat && matchesQuery) {
-      if (wasHidden || !card.style.display) {
-        card.style.display = 'flex';
-        card.style.animation = 'cardEntrance 0.45s cubic-bezier(0.16, 1, 0.3, 1) both';
-      }
-      visibleCount++;
-    } else {
-      card.style.display = 'none';
-    }
-  });
-
-  let emptyMsg = document.getElementById('servicesEmptyMessage');
-  const grid = document.getElementById('servicesGrid');
-  if (visibleCount === 0) {
-    if (!emptyMsg && grid) {
-      emptyMsg = document.createElement('div');
-      emptyMsg.id = 'servicesEmptyMessage';
-      emptyMsg.style.cssText = 'grid-column: 1 / -1; text-align: center; padding: 48px 24px; border: 1px dashed var(--grey-border); border-radius: var(--radius-md); background: var(--grey-light);';
-      emptyMsg.innerHTML = `
-        <h3 style="font-size: 1.15rem; margin-bottom: 6px;">No services matching "${searchQuery}"</h3>
-        <p style="color: var(--text-secondary); font-size: 0.85rem; margin-bottom: 16px;">Try searching for tap, leakage, drain, or tank.</p>
-        <button type="button" class="btn btn-black btn-sm" onclick="resetSearch(); scrollToServices();">Show All Services</button>
-      `;
-      grid.appendChild(emptyMsg);
-    }
-  } else if (emptyMsg) {
-    emptyMsg.remove();
+  let count = 0;
+  for (const service of SERVICES) {
+    const card = document.querySelector('#servicesGrid [data-id="' + service.id + '"]');
+    card.hidden = !matchesService(service, searchQuery);
+    if (!card.hidden) count++;
   }
+  for (const pill of document.querySelectorAll('.category-pill')) {
+    const active = pill.dataset.category === selectedCategory;
+    pill.classList.toggle('active', active);
+    pill.setAttribute('aria-pressed', String(active));
+  }
+  const countLabel = currentLanguage === 'mr' ? 'सेवा' : count === 1 ? 'service' : 'services';
+  document.getElementById('serviceCount').textContent = count + ' ' + countLabel;
+  document.getElementById('resetFilter').hidden = selectedCategory === 'all' && !searchQuery.trim();
+  document.getElementById('servicesEmptyMessage').hidden = count !== 0;
+}
+
+function sortServices() {
+  const order = document.getElementById('serviceSort').value;
+  const ordered = [...SERVICES];
+  if (order === 'price') ordered.sort((a, b) => a.price - b.price);
+  if (order === 'duration') ordered.sort((a, b) => parseInt(a.duration, 10) - parseInt(b.duration, 10));
+  const grid = document.getElementById('servicesGrid');
+  for (const service of ordered) grid.append(grid.querySelector('[data-id="' + service.id + '"]'));
 }
 
 function handleHeroSearch(e) {
@@ -540,12 +472,9 @@ function resetSearch() {
 function initCategories() {
   document.querySelectorAll('.category-pill').forEach(pill => {
     pill.addEventListener('click', () => {
-      document.querySelectorAll('.category-pill').forEach(p => p.classList.remove('active'));
-      pill.classList.add('active');
       selectedCategory = pill.dataset.category;
-      pill.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+      hideAutocomplete();
       filterServices();
-      scrollToServices();
     });
   });
 }
@@ -576,19 +505,7 @@ function initSearch() {
     });
   }
 
-  document.querySelectorAll('.tag-chip').forEach(chip => {
-    chip.addEventListener('click', () => {
-      const q = chip.dataset.query;
-      if (input) {
-        input.value = q;
-        if (clearBtn) clearBtn.style.display = 'inline-flex';
-      }
-      searchQuery = q;
-      filterServices();
-      scrollToServices();
-      hideAutocomplete();
-    });
-  });
+
 }
 
 function initAutocomplete() {
@@ -609,11 +526,7 @@ function renderAutocomplete(query) {
     return;
   }
 
-  const matches = SERVICES.filter(s => 
-    s.name.toLowerCase().includes(q) || 
-    s.desc.toLowerCase().includes(q) || 
-    s.categoryName.toLowerCase().includes(q)
-  ).slice(0, 4);
+  const matches = SERVICES.filter(service => matchesService(service, q)).slice(0, 4);
 
   if (matches.length === 0) {
     hideAutocomplete();
@@ -621,7 +534,7 @@ function renderAutocomplete(query) {
   }
 
   box.innerHTML = matches.map(s => `
-    <div class="autocomplete-item" onclick="openDetailsModal('${s.id}'); hideAutocomplete();">
+    <button type="button" class="autocomplete-item" onclick="openDetailsModal('${s.id}'); hideAutocomplete();">
       <div style="display: flex; align-items: center; gap: 10px;">
         <img src="${s.image}" style="width: 38px; height: 38px; border-radius: var(--radius-xs); object-fit: cover;" alt="${s.name}" loading="lazy" decoding="async" />
         <div>
@@ -632,7 +545,7 @@ function renderAutocomplete(query) {
       <div style="text-align: right;">
         <span class="badge-tag" style="padding: 2px 8px; font-weight: 700;">₹${s.price}</span>
       </div>
-    </div>
+    </button>
   `).join('');
 
   box.classList.add('active');
@@ -650,7 +563,7 @@ function initCalculator() {
   grid.innerHTML = SERVICES.map(s => {
     const isChecked = selectedCalcItems.has(s.id);
     return `
-      <div class="calc-item-card ${isChecked ? 'selected' : ''}" data-id="${s.id}" onclick="toggleCalcItem('${s.id}')">
+      <button type="button" aria-pressed="${isChecked}" class="calc-item-card ${isChecked ? 'selected' : ''}" data-id="${s.id}" onclick="toggleCalcItem('${s.id}')">
         <div style="display: flex; align-items: center; gap: 10px; min-width: 0; flex: 1;">
           <div class="calc-check-box">${isChecked ? '✓' : ''}</div>
           <div style="min-width: 0; flex: 1;">
@@ -659,7 +572,7 @@ function initCalculator() {
           </div>
         </div>
         <div style="font-weight: 800; font-size: 0.95rem; color: var(--black); flex-shrink: 0; white-space: nowrap; margin-left: 8px;">₹${s.price}</div>
-      </div>
+      </button>
     `;
   }).join('');
 
@@ -677,6 +590,7 @@ function toggleCalcItem(serviceId) {
     const id = card.getAttribute('data-id');
     const isSelected = selectedCalcItems.has(id);
     card.classList.toggle('selected', isSelected);
+    card.setAttribute('aria-pressed', String(isSelected));
     const box = card.querySelector('.calc-check-box');
     if (box) box.textContent = isSelected ? '✓' : '';
   });
@@ -771,8 +685,7 @@ function transferCalculatorToBooking() {
   const bookingSection = document.getElementById('bookingSection');
   if (bookingSection) {
     bookingSection.scrollIntoView({ behavior: 'smooth' });
-    const nameInput = document.getElementById('bookName');
-    if (nameInput) setTimeout(() => nameInput.focus(), 600);
+    goToStep(1);
   }
 }
 
@@ -838,9 +751,9 @@ function openDetailsModal(serviceId) {
       <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 16px; gap: 12px;">
         <div>
           <span class="badge-tag" style="margin-bottom: 6px;">${s.categoryName}</span>
-          <h2 style="font-size: 1.5rem; margin-bottom: 4px;">${s.name}</h2>
+          <h2 style="font-size: 1.5rem; margin-bottom: 4px;">${s.name.replace('24/7 ', '')}</h2>
           <div style="font-size: 0.85rem; color: var(--text-secondary);">
-            <strong style="color: var(--black);">★ ${s.rating}</strong> (${s.reviews.toLocaleString()} reviews) • ⏱ ${s.duration}
+            Typical repair time · ${s.duration}
           </div>
         </div>
         <div style="text-align: right; flex-shrink: 0;">
@@ -931,6 +844,10 @@ document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape') {
     closeDetailsModal();
     closeCallModal();
+    closeRateCardModal();
+    hideAutocomplete();
+    document.querySelector('.nav-more details').open = false;
+    if (document.getElementById('mobileNavDrawer').classList.contains('open')) toggleMobileMenu();
   }
 });
 
@@ -941,6 +858,12 @@ function goToStep(step) {
     if (!validateStep2()) return;
   }
   currentBookingStep = step;
+  updateVisitSummary();
+  if (step === 1) {
+    document.getElementById('bookingSuccessCard').classList.remove('active');
+    document.getElementById('bookingWizardForm').style.display = '';
+    document.querySelector('.booking-progress-bar').style.display = '';
+  }
 
   document.querySelectorAll('.booking-step').forEach(s => s.classList.remove('active'));
   const activeStepEl = document.getElementById(`bookingStep${step}`);
@@ -1003,8 +926,7 @@ function validateAndGoToStep3() {
 
   const select = document.getElementById('bookServiceSelect');
   const serviceName = select ? select.value : 'General Plumbing';
-  const opt = select ? select.options[select.selectedIndex] : null;
-  const price = opt && opt.dataset.price ? `Starting at ₹${opt.dataset.price}` : 'Starting at ₹149';
+  const price = visitPriceLabel();
 
   const name = document.getElementById('bookName').value.trim();
   const phone = document.getElementById('bookPhone').value.trim();
@@ -1075,16 +997,32 @@ function submitMultiStepBooking() {
 
   const summaryDetails = document.getElementById('confirmedSummaryDetails');
   if (summaryDetails) {
-    summaryDetails.innerHTML = `
-      <strong>Booking ID:</strong> ${bookingId}<br/>
-      <strong>Service:</strong> ${service}<br/>
-      <strong>Schedule:</strong> ${selectedDate} (${selectedTime})<br/>
-      <strong>Customer:</strong> ${name} (+91 ${phone})<br/>
-      <strong>Address:</strong> ${address ? address : (detectedGpsLink ? 'GPS Pin Captured' : 'Share in WhatsApp')} (${selectedPropType})<br/>
-      ${detectedGpsLink ? `<strong>GPS Coordinates:</strong> <a href="${detectedGpsLink}" target="_blank" rel="noopener noreferrer" style="color: var(--black); text-decoration: underline;">Open Google Maps Location</a><br/>` : ''}
-      ${attachedPhotoName ? `<strong>Issue Photo:</strong> Attached (${attachedPhotoName})<br/>` : ''}
-      <strong>Payment Mode:</strong> Pay After Service (Cash / UPI)
-    `;
+    summaryDetails.replaceChildren();
+    const fields = [
+      ['Request ID', bookingId],
+      ['Service', service],
+      ['Labour estimate', visitPriceLabel()],
+      ['Schedule', selectedDate + ' (' + selectedTime + ')'],
+      ['Customer', name + ' (+91 ' + phone + ')'],
+      ['Address', (address || (detectedGpsLink ? 'GPS pin captured' : 'Share on WhatsApp')) + ' (' + selectedPropType + ')'],
+      ['Payment', 'After service by cash or UPI']
+    ];
+    if (attachedPhotoName) fields.push(['Attach in WhatsApp', attachedPhotoName]);
+    for (const [label, value] of fields) {
+      const row = document.createElement('div');
+      const title = document.createElement('strong');
+      title.textContent = label + ' · ';
+      row.append(title, value);
+      summaryDetails.append(row);
+    }
+    if (detectedGpsLink) {
+      const link = document.createElement('a');
+      link.href = detectedGpsLink;
+      link.textContent = 'View location on Google Maps';
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      summaryDetails.append(link);
+    }
   }
 
   const wizard = document.getElementById('bookingWizardForm');
@@ -1177,23 +1115,45 @@ function selectAndBook(serviceId) {
   }
 }
 
+function visitPriceLabel() {
+  const option = document.getElementById('bookServiceSelect').selectedOptions[0];
+  return 'From ₹' + option.dataset.price;
+}
+
+function updateVisitSummary() {
+  const select = document.getElementById('bookServiceSelect');
+  document.getElementById('visitService').textContent = select.value;
+  document.getElementById('visitPrice').textContent = visitPriceLabel();
+  document.getElementById('visitSlot').textContent = selectedDate + ' · ' + selectedTime;
+  document.querySelectorAll('.date-pill-opt, .time-slot-btn').forEach(button => {
+    button.setAttribute('aria-pressed', String(button.classList.contains('active')));
+  });
+}
+
 function initDateChips() {
   const row = document.getElementById('bookingDateChips');
   if (!row) return;
 
   const days = ['Today', 'Tomorrow', 'Wed', 'Thu', 'Fri'];
-  row.innerHTML = days.map((d, i) => `
-    <div class="date-pill-opt ${i === 1 ? 'active' : ''}" data-day="${d}" onclick="pickDate(this)">
-      <div style="font-size: 0.7rem; color: inherit; opacity: 0.7;">Day</div>
-      <div style="font-weight: 700; font-size: 0.95rem;">${d}</div>
-    </div>
-  `).join('');
+  row.replaceChildren();
+  for (const day of days) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'date-pill-opt';
+    button.textContent = day;
+    button.dataset.day = day;
+    button.onclick = () => pickDate(button);
+    row.append(button);
+  }
+  selectedTime = document.querySelector('.time-slot-btn.active').dataset.time;
+  pickDate(row.children[1]);
 
   document.querySelectorAll('.time-slot-btn').forEach(btn => {
     btn.onclick = () => {
       document.querySelectorAll('.time-slot-btn').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
       selectedTime = btn.dataset.time;
+      updateVisitSummary();
     };
   });
 
@@ -1217,10 +1177,7 @@ function pickDate(el) {
   document.querySelectorAll('.date-pill-opt').forEach(p => p.classList.remove('active'));
   el.classList.add('active');
   selectedDate = el.dataset.day;
-}
-
-function initBookingForm() {
-  initDateChips();
+  updateVisitSummary();
 }
 
 function initFaq() {
@@ -1247,37 +1204,9 @@ function toggleMoreAreas() {
 function toggleMobileMenu() {
   const drawer = document.getElementById('mobileNavDrawer');
   if (drawer) {
-    drawer.classList.toggle('open');
+    const open = drawer.classList.toggle('open');
+    document.querySelector('.mobile-menu-btn').setAttribute('aria-expanded', String(open));
   }
-}
-
-function animateCounters() {
-  if (countersAnimated) return;
-  const elements = document.querySelectorAll('.counter-val');
-  if (!elements.length) return;
-  countersAnimated = true;
-
-  elements.forEach(el => {
-    const target = parseInt(el.getAttribute('data-target'), 10);
-    const duration = 1600;
-    const startTime = performance.now();
-
-    function updateCounter(currentTime) {
-      const elapsed = currentTime - startTime;
-      const progress = Math.min(elapsed / duration, 1);
-      const easeOut = 1 - Math.pow(1 - progress, 3);
-      const current = Math.floor(easeOut * target);
-      el.textContent = current.toLocaleString();
-
-      if (progress < 1) {
-        requestAnimationFrame(updateCounter);
-      } else {
-        el.textContent = target.toLocaleString();
-      }
-    }
-
-    requestAnimationFrame(updateCounter);
-  });
 }
 
 function initScrollEffects() {
@@ -1314,19 +1243,9 @@ function initScrollEffects() {
 
     document.querySelectorAll('.reveal-item').forEach(el => revealObserver.observe(el));
 
-    const counterSection = document.getElementById('heroCounters');
-    if (counterSection) {
-      const counterObserver = new IntersectionObserver((entries) => {
-        if (entries[0].isIntersecting) {
-          animateCounters();
-          counterObserver.disconnect();
-        }
-      }, { threshold: 0.2 });
-      counterObserver.observe(counterSection);
-    }
+
   } else {
     document.querySelectorAll('.reveal-item').forEach(el => el.classList.add('revealed'));
-    animateCounters();
   }
 }
 
@@ -1438,20 +1357,16 @@ function selectLocalityHub(key) {
 
   const title = document.getElementById('localityDetailTitle');
   const sub = document.getElementById('localityDetailSub');
-  const arrival = document.getElementById('localityArrivalTime');
   const societies = document.getElementById('localitySocietiesText');
   const services = document.getElementById('localityServicesText');
-  const plumbers = document.getElementById('localityPlumbersText');
   const emergency = document.getElementById('localityEmergencyText');
   const ctaCity = document.getElementById('localityCtaCity');
   const waBtn = document.getElementById('localityWaBtn');
 
   if (title) title.textContent = data.name;
   if (sub) sub.textContent = data.sub;
-  if (arrival) arrival.textContent = data.arrival;
   if (societies) societies.textContent = data.societies;
   if (services) services.textContent = data.services;
-  if (plumbers) plumbers.textContent = data.plumbers;
   if (emergency) emergency.innerHTML = data.emergency;
   if (ctaCity) ctaCity.textContent = data.shortName;
   if (waBtn) {
@@ -1497,10 +1412,10 @@ let currentLanguage = localStorage.getItem('pp_lang') || 'en';
 
 const TRANSLATIONS = {
   en: {
-    heroHeading: 'Professional Plumbing Services. Booked in Minutes.',
-    heroSubtitle: 'Discover trusted plumbing professionals for your home. Transparent pricing, convenient scheduling, and quality service at your doorstep across Pune.',
+    heroHeading: 'Plumbing for Pune homes.',
+    heroSubtitle: 'Tap repairs, blocked drains and bathroom fittings. Check the price, choose a time, and pay after the work is done.',
     modeStandard: 'Standard Visit',
-    modeEmergency: '⚡ 30-Min Emergency',
+    modeEmergency: 'Emergency visit',
     servicesBtn: 'Services',
     diagnosticBtn: 'Diagnosis',
     rateCardBtn: 'Rate Card',
@@ -1511,11 +1426,11 @@ const TRANSLATIONS = {
     reviewsBtn: 'Reviews',
     faqBtn: 'FAQ',
     navCall: 'Call Now',
-    dockEta: '30-Min Fast Arrival',
+    dockEta: 'Pay after service',
     dockBook: 'Book Plumber',
     diagBadge: 'Visual Troubleshooter',
-    diagTitle: "Not Sure What's Leaking? 3-Tap Diagnosis",
-    diagSub: 'Select where the issue is occurring and your symptom to get an instant root cause, required parts, and repair price estimate.',
+    diagTitle: "Find the source of a leak",
+    diagSub: 'Choose the room and the problem you’ve noticed to see possible causes, repair times, and costs.',
     diagStep1: '1. Select Area',
     diagStep2: '2. Select Problem Symptom',
     diagAreaBath: 'Bathroom & Toilet',
@@ -1526,16 +1441,16 @@ const TRANSLATIONS = {
     diagParts: 'Required Spares',
     diagCost: 'Fixed Labor Cost',
     diagBook: 'Book Plumber for This Fix',
-    rateCardTitle: 'Official 2026 Pune Rate Card',
+    rateCardTitle: 'Pune plumbing rate card',
     rateCardSub: 'Standardized labor charges with 30-day service warranty across all Pune localities. Zero hidden fees.',
-    searchPlaceholder: 'Search service (e.g. tap, leak, drain)...',
+    searchPlaceholder: 'Search by service or problem',
     searchBtnText: 'Search'
   },
   mr: {
-    heroHeading: 'पुण्यातील अग्रगण्य घरपोच प्लंबिंग सेवा.',
-    heroSubtitle: 'विश्वसनीय आणि कुशल प्लंबर आता फक्त एका क्लिकवर. पारदर्शक दर, वेळेवर सेवा आणि ३० दिवसांची काम वॉरंटी संपूर्ण पुणे शहरात.',
+    heroHeading: 'पुण्यातील घरांसाठी प्लंबिंग सेवा.',
+    heroSubtitle: 'नळ दुरुस्तीपासून बाथरूम फिटिंगपर्यंत. दर पाहा, भेटीची वेळ निवडा आणि काम झाल्यावर पैसे द्या.',
     modeStandard: 'नियमित भेट',
-    modeEmergency: '⚡ ३० मिनिटांत तातडीची सेवा',
+    modeEmergency: 'तातडीची भेट',
     servicesBtn: 'सेवा',
     diagnosticBtn: 'समस्या शोधा',
     rateCardBtn: 'दरपत्रक',
@@ -1546,7 +1461,7 @@ const TRANSLATIONS = {
     reviewsBtn: 'अभिप्राय',
     faqBtn: 'प्रश्न उत्तरे',
     navCall: 'कॉल करा',
-    dockEta: '३० मिनिटांत जलद आगमन',
+    dockEta: 'कामानंतर पैसे द्या',
     dockBook: 'प्लंबर बुक करा',
     diagBadge: 'जलद समस्या निवारण',
     diagTitle: 'गळती कुठे आहे? ३-टॅप मध्ये समस्या शोधा',
@@ -1570,6 +1485,13 @@ const TRANSLATIONS = {
 
 function setLanguage(lang) {
   currentLanguage = lang;
+  document.documentElement.lang = lang;
+  document.querySelectorAll('[data-mr]').forEach(element => {
+    element.dataset.en ??= element.textContent;
+    element.textContent = lang === 'mr' ? element.dataset.mr : element.dataset.en;
+  });
+  filterServices();
+  document.querySelector('.nav-more summary').textContent = lang === 'mr' ? 'आणखी' : 'More';
   localStorage.setItem('pp_lang', lang);
   const data = TRANSLATIONS[lang] || TRANSLATIONS.en;
 
@@ -1618,11 +1540,6 @@ function setLanguage(lang) {
 
   if (heroHeading) heroHeading.textContent = data.heroHeading;
   if (heroSubtitle) heroSubtitle.textContent = data.heroSubtitle;
-
-  const heroBookVisit = document.getElementById('heroBookVisit');
-  const heroBrowseServices = document.getElementById('heroBrowseServices');
-  if (heroBookVisit) heroBookVisit.textContent = lang === 'mr' ? 'प्लंबर बुक करा' : 'Book a Plumber';
-  if (heroBrowseServices) heroBrowseServices.textContent = lang === 'mr' ? 'सेवा पहा' : 'Browse Services';
 
   const modeStdBtn = document.getElementById('modeStandardBtn');
   const modeEmgBtn = document.getElementById('modeEmergencyBtn');
