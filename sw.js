@@ -1,4 +1,4 @@
-const CACHE_NAME = 'poona-plumbers-v2';
+const CACHE_NAME = 'poona-plumbers-v6';
 const STATIC_ASSETS = [
   './',
   'index.html',
@@ -8,6 +8,12 @@ const STATIC_ASSETS = [
   'PP.png',
   'logo.webp',
   'manifest.json',
+  'vendor/lucide.min.js',
+  'fonts/inter.woff2',
+  'fonts/noto-devanagari.woff2',
+  'fonts/plusjakartasans.woff2',
+  'images/plumbing-consultation.webp',
+  'images/bathroom-interior.webp',
   'images/tap-faucet-repair-v2.webp',
   'images/wash-basin-repair.webp',
   'images/leakage.webp',
@@ -29,7 +35,7 @@ self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches.keys().then((keys) => {
       return Promise.all(
-        keys.filter((key) => key !== CACHE_NAME).map((key) => caches.delete(key))
+        keys.filter((key) => key.startsWith('poona-plumbers-') && key !== CACHE_NAME).map((key) => caches.delete(key))
       );
     }).then(() => self.clients.claim())
   );
