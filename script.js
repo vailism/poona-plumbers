@@ -253,7 +253,7 @@ let selectedCategory = 'all';
 let searchQuery = '';
 let activeLocation = localStorage.getItem('pp_loc') || 'Koregaon Park, Pune';
 let selectedDate = 'Tomorrow';
-let selectedTime = '10:00 AM - 12:00 PM';
+let selectedTime = '12:00 PM - 03:00 PM';
 let selectedPropType = 'Residential';
 let countersAnimated = false;
 let selectedCalcItems = new Set(['tap-repair', 'drain-cleaning']);
@@ -1021,7 +1021,7 @@ function validateAndGoToStep3() {
     if (detectedGpsLink) {
       displayAddress = 'GPS Coordinates Captured';
     } else {
-      displayAddress = `${activeLocation} (Shared via WhatsApp)`;
+      displayAddress = 'Share your address in WhatsApp';
     }
   } else {
     displayAddress = `${address} (${selectedPropType})`;
@@ -1080,7 +1080,7 @@ function submitMultiStepBooking() {
       <strong>Service:</strong> ${service}<br/>
       <strong>Schedule:</strong> ${selectedDate} (${selectedTime})<br/>
       <strong>Customer:</strong> ${name} (+91 ${phone})<br/>
-      <strong>Address:</strong> ${address ? address : (detectedGpsLink ? 'GPS Pin Captured' : 'Confirmed via WhatsApp')} (${selectedPropType})<br/>
+      <strong>Address:</strong> ${address ? address : (detectedGpsLink ? 'GPS Pin Captured' : 'Share in WhatsApp')} (${selectedPropType})<br/>
       ${detectedGpsLink ? `<strong>GPS Coordinates:</strong> <a href="${detectedGpsLink}" target="_blank" rel="noopener noreferrer" style="color: var(--black); text-decoration: underline;">Open Google Maps Location</a><br/>` : ''}
       ${attachedPhotoName ? `<strong>Issue Photo:</strong> Attached (${attachedPhotoName})<br/>` : ''}
       <strong>Payment Mode:</strong> Pay After Service (Cash / UPI)
@@ -1618,6 +1618,11 @@ function setLanguage(lang) {
 
   if (heroHeading) heroHeading.textContent = data.heroHeading;
   if (heroSubtitle) heroSubtitle.textContent = data.heroSubtitle;
+
+  const heroBookVisit = document.getElementById('heroBookVisit');
+  const heroBrowseServices = document.getElementById('heroBrowseServices');
+  if (heroBookVisit) heroBookVisit.textContent = lang === 'mr' ? 'प्लंबर बुक करा' : 'Book a Plumber';
+  if (heroBrowseServices) heroBrowseServices.textContent = lang === 'mr' ? 'सेवा पहा' : 'Browse Services';
 
   const modeStdBtn = document.getElementById('modeStandardBtn');
   const modeEmgBtn = document.getElementById('modeEmergencyBtn');
