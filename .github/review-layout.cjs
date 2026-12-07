@@ -1,5 +1,5 @@
 const { chromium } = require('playwright-core');
-const { mkdirSync } = require('node:fs');
+const { mkdirSync, readFileSync } = require('node:fs');
 const assert = require('node:assert/strict');
 
 async function review(browser, width, height) {
@@ -19,6 +19,31 @@ async function review(browser, width, height) {
     await page.screenshot({path: 'screenshots/' + width + '-' + name + '.png', animations: 'disabled'});
   };
   await capture('home');
+  if (width === 360) {
+    await page.locator('.mobile-menu-btn').click();
+    await page.locator('#mobNavServices').click();
+    assert.equal(await page.locator('.mobile-menu-btn').getAttribute('aria-expanded'), 'false');
+  }
+  await page.locator('#modeEmergencyBtn').click();
+  assert.equal(await page.locator('#servicesGrid [data-id]:visible').count(), 1);
+  await page.locator('#modeStandardBtn').click();
+  await page.locator('.category-pill[data-category="tap"]').click();
+  await page.locator('#resetFilter').click();
+  await page.locator('#heroSearchInput').fill('basin');
+  await page.locator('.autocomplete-item').first().click();
+  await page.locator('#serviceDetailModal .close-modal-btn').click();
+  await page.locator('#resetFilter').click();
+  await page.evaluate(() => openRateCardModal());
+  await page.locator('.rate-tab-btn[data-cat="tank"]').click();
+  await page.locator('#rateCardSearchInput').fill('float');
+  assert.equal(await page.locator('.rate-row-item').count(), 1);
+  await page.keyboard.press('Escape');
+  const toggle = width === 360 ? '#mobileNavDrawer .lang-toggle-pill' : '#langToggleBtn';
+  if (width === 360) await page.locator('.mobile-menu-btn').click();
+  await page.locator(toggle).click();
+  assert.equal(await page.locator('html').getAttribute('lang'), 'mr');
+  await page.locator(toggle).click();
+  if (width === 360) await page.locator('.mobile-menu-btn').click();
   await capture('services', '#popularServicesSection');
   await capture('calculator', '#calculatorSection');
   await capture('work', '#projectsSection');
@@ -38,6 +63,26 @@ async function review(browser, width, height) {
   assert.ok(url.searchParams.get('text').includes(schedule));
   await capture('handoff', '#bookingSuccessCard');
   assert.deepEqual(errors, []);
+  // Compact visual proofs in the job log accompany the full-resolution artifact.
+  for (const names of [['home', 'services', 'work'], ['calculator', 'visit', 'review', 'handoff']]) {
+    const frames = names.map(name => readFileSync('screenshots/' + width + '-' + name + '.png').toString('base64'));
+    const preview = await page.evaluate(async frames => {
+      const canvas = document.createElement('canvas');
+      const images = await Promise.all(frames.map(src => new Promise(resolve => {
+        const img = new Image();
+        img.onload = () => resolve(img);
+        img.src = 'data:image/png;base64,' + src;
+      })));
+      const thumbWidth = Math.min(480, images[0].width);
+      const thumbHeight = Math.round(thumbWidth * images[0].height / images[0].width);
+      canvas.width = images.length * thumbWidth;
+      canvas.height = thumbHeight;
+      images.forEach((img, i) => canvas.getContext('2d').drawImage(img, i * thumbWidth, 0, thumbWidth, thumbHeight));
+      return canvas.toDataURL('image/jpeg', .64).split(',')[1];
+    }, frames);
+    const key = width + '-' + names[0];
+    for (const chunk of preview.match(/.{1,2000}/g)) console.log('VISUAL ' + key + ' ' + chunk);
+  }
   await context.close();
 }
 
@@ -45,6 +90,18 @@ async function review(browser, width, height) {
   mkdirSync('screenshots', {recursive: true});
   const browser = await chromium.launch({executablePath: '/usr/bin/google-chrome', args: ['--no-sandbox']});
   try {
+    const live = await browser.newPage();
+    try {
+      const response = await live.goto('https://poonaplumber.com/', {waitUntil: 'domcontentloaded', timeout: 12000});
+      console.log('Live reference', response.status(), await live.title(), await live.locator('h1').allTextContents());
+      await live.screenshot({path: 'screenshots/live-reference.png', timeout: 5000});
+      const picture = await live.screenshot({type:'jpeg',quality:35,timeout:5000});
+      for (const chunk of picture.toString('base64').match(/.{1,2000}/g)) console.log('VISUAL live ' + chunk);
+    } catch (error) {
+      console.log('Live reference unavailable', error.message);
+    } finally {
+      await live.close();
+    }
     for (const [width, height] of [[360,800], [820,1180], [1440,960]]) await review(browser, width, height);
   } finally {
     await browser.close();

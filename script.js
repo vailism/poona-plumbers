@@ -697,14 +697,24 @@ function initComparisonSlider() {
 
   let isDragging = false;
 
-  function setSliderPos(clientX) {
-    const rect = slider.getBoundingClientRect();
-    let pos = (clientX - rect.left) / rect.width;
+  function setPercent(pos) {
     pos = Math.max(0.05, Math.min(0.95, pos));
     const pct = pos * 100;
     beforeWrap.style.width = `${pct}%`;
     handle.style.left = `${pct}%`;
+    slider.setAttribute('aria-valuenow', String(Math.round(pct)));
   }
+
+  function setSliderPos(clientX) {
+    const rect = slider.getBoundingClientRect();
+    setPercent((clientX - rect.left) / rect.width);
+  }
+  slider.addEventListener('keydown', event => {
+    if (!['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
+    event.preventDefault();
+    const current = Number(slider.getAttribute('aria-valuenow'));
+    setPercent((current + (event.key === 'ArrowRight' ? 5 : -5)) / 100);
+  });
 
   slider.addEventListener('mousedown', (e) => {
     isDragging = true;
@@ -733,6 +743,20 @@ function initComparisonSlider() {
   window.addEventListener('touchend', () => {
     isDragging = false;
   });
+}
+
+let previousDialogFocus;
+function showDialog(modal) {
+  previousDialogFocus = document.activeElement;
+  modal.classList.add('active');
+  document.body.style.overflow = 'hidden';
+  modal.querySelector('.close-modal-btn').focus();
+}
+function hideDialog(modal) {
+  if (!modal?.classList.contains('active')) return;
+  modal.classList.remove('active');
+  document.body.style.overflow = '';
+  previousDialogFocus?.focus({ preventScroll: true });
 }
 
 function openDetailsModal(serviceId) {
@@ -795,23 +819,18 @@ function openDetailsModal(serviceId) {
     </div>
   `;
 
-  modal.classList.add('active');
-  document.body.style.overflow = 'hidden';
+  showDialog(modal);
 }
 
 function closeDetailsModal() {
   const modal = document.getElementById('serviceDetailModal');
-  if (modal) {
-    modal.classList.remove('active');
-    document.body.style.overflow = '';
-  }
+  hideDialog(modal);
 }
 
 function openCallModal() {
   const modal = document.getElementById('phoneCallModal');
   if (modal) {
-    modal.classList.add('active');
-    document.body.style.overflow = 'hidden';
+    showDialog(modal);
   }
   if (typeof lucide !== 'undefined') {
     lucide.createIcons();
@@ -820,10 +839,7 @@ function openCallModal() {
 
 function closeCallModal() {
   const modal = document.getElementById('phoneCallModal');
-  if (modal) {
-    modal.classList.remove('active');
-    document.body.style.overflow = '';
-  }
+  hideDialog(modal);
 }
 
 function copyPhoneNumber(btn) {
@@ -841,6 +857,14 @@ function copyPhoneNumber(btn) {
 }
 
 document.addEventListener('keydown', (e) => {
+  const modal = document.querySelector('.service-drawer-overlay.active');
+  if (modal && e.key === 'Tab') {
+    const controls = [...modal.querySelectorAll('a[href], button, input')].filter(el => !el.disabled && el.getClientRects().length);
+    const first = controls[0];
+    const last = controls.at(-1);
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  }
   if (e.key === 'Escape') {
     closeDetailsModal();
     closeCallModal();
@@ -1860,8 +1884,7 @@ let currentRateCategory = 'all';
 function openRateCardModal() {
   const modal = document.getElementById('rateCardModal');
   if (modal) {
-    modal.classList.add('active');
-    document.body.style.overflow = 'hidden';
+    showDialog(modal);
     renderRateCardList();
     if (typeof lucide !== 'undefined') lucide.createIcons();
   }
@@ -1869,10 +1892,7 @@ function openRateCardModal() {
 
 function closeRateCardModal() {
   const modal = document.getElementById('rateCardModal');
-  if (modal) {
-    modal.classList.remove('active');
-    document.body.style.overflow = '';
-  }
+  hideDialog(modal);
 }
 
 function filterRateCategory(cat) {
