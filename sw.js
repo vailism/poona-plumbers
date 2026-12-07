@@ -10,6 +10,7 @@ const STATIC_ASSETS = [
   'manifest.json',
   'vendor/lucide.min.js',
   'fonts/inter.woff2',
+  'fonts/noto-devanagari.woff2',
   'fonts/plusjakartasans.woff2',
   'images/plumbing-consultation.webp',
   'images/bathroom-interior.webp',

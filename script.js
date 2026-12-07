@@ -178,7 +178,7 @@ const SERVICES = [
     image: 'images/plumbing-consultation.webp',
     price: 349,
     duration: '30 mins',
-    desc: 'Immediate emergency dispatch across Pune to stop major pipe bursts, valve blowouts, and severe flooding.',
+    desc: 'Call for help with a burst pipe, a failed valve or water escaping from a joint.',
     included: [
       'Dispatch confirms the arrival window by phone',
       'Main water supply isolation',
@@ -379,7 +379,7 @@ function setServiceMode(mode) {
 function scrollToServices() {
   const target = document.getElementById('popularServicesSection');
   if (target) {
-    target.scrollIntoView({ behavior: 'smooth' });
+    target.scrollIntoView({ behavior: 'auto' });
     target.classList.remove('section-flash-highlight');
     void target.offsetWidth;
     target.classList.add('section-flash-highlight');
@@ -538,7 +538,7 @@ function renderAutocomplete(query) {
       <div style="display: flex; align-items: center; gap: 10px;">
         <img src="${s.image}" style="width: 38px; height: 38px; border-radius: var(--radius-xs); object-fit: cover;" alt="${s.name}" loading="lazy" decoding="async" />
         <div>
-          <div style="font-weight: 700; font-size: 0.875rem; color: var(--black);">${s.name}</div>
+          <div style="font-weight: 700; font-size: 0.875rem; color: var(--black);">${s.name.replace('24/7 ', '')}</div>
           <div style="font-size: 0.75rem; color: var(--text-secondary);">${s.categoryName} • ⏱ ${s.duration}</div>
         </div>
       </div>
@@ -567,7 +567,7 @@ function initCalculator() {
         <div style="display: flex; align-items: center; gap: 10px; min-width: 0; flex: 1;">
           <div class="calc-check-box">${isChecked ? '✓' : ''}</div>
           <div style="min-width: 0; flex: 1;">
-            <div style="font-weight: 700; font-size: 0.875rem; color: var(--black); word-break: break-word;">${s.name}</div>
+            <div style="font-weight: 700; font-size: 0.875rem; color: var(--black); word-break: break-word;">${s.name.replace('24/7 ', '')}</div>
             <div style="font-size: 0.75rem; color: var(--text-secondary);">⏱ ${s.duration}</div>
           </div>
         </div>
@@ -684,7 +684,7 @@ function transferCalculatorToBooking() {
 
   const bookingSection = document.getElementById('bookingSection');
   if (bookingSection) {
-    bookingSection.scrollIntoView({ behavior: 'smooth' });
+    bookingSection.scrollIntoView({ behavior: 'auto' });
     goToStep(1);
   }
 }
@@ -1055,7 +1055,10 @@ function submitMultiStepBooking() {
 
   if (wizard) wizard.style.display = 'none';
   if (progBar) progBar.style.display = 'none';
-  if (successCard) successCard.classList.add('active');
+  if (successCard) {
+    successCard.classList.add('active');
+    successCard.focus();
+  }
 
   let msg = `🔧 *Poona Plumbers - Direct Booking Request (${bookingId})*\n\n` +
     `👤 *Customer:* ${name}\n` +
@@ -1132,7 +1135,7 @@ function selectAndBook(serviceId) {
   goToStep(1);
   const formSection = document.getElementById('bookingSection');
   if (formSection) {
-    formSection.scrollIntoView({ behavior: 'smooth' });
+    formSection.scrollIntoView({ behavior: 'auto' });
     formSection.classList.remove('section-flash-highlight');
     void formSection.offsetWidth;
     formSection.classList.add('section-flash-highlight');
@@ -1146,7 +1149,7 @@ function visitPriceLabel() {
 
 function updateVisitSummary() {
   const select = document.getElementById('bookServiceSelect');
-  document.getElementById('visitService').textContent = select.value;
+  document.getElementById('visitService').textContent = select.value.replace('24/7 ', '');
   document.getElementById('visitPrice').textContent = visitPriceLabel();
   document.getElementById('visitSlot').textContent = selectedDate + ' · ' + selectedTime;
   document.querySelectorAll('.date-pill-opt, .time-slot-btn').forEach(button => {
@@ -1222,7 +1225,7 @@ function toggleMoreAreas() {
 
   const isExpanded = hiddenPills[0].classList.contains('show');
   hiddenPills.forEach(p => p.classList.toggle('show', !isExpanded));
-  btn.textContent = isExpanded ? 'View All Localities (+12)' : 'Show Fewer Localities';
+  btn.textContent = isExpanded ? 'Show more areas' : 'Show Fewer Localities';
 }
 
 function toggleMobileMenu() {
@@ -1415,7 +1418,7 @@ function bookFromLocalityHub() {
   goToStep(1);
   const bookingSec = document.getElementById('bookingSection');
   if (bookingSec) {
-    bookingSec.scrollIntoView({ behavior: 'smooth' });
+    bookingSec.scrollIntoView({ behavior: 'auto' });
   }
 }
 
@@ -1852,7 +1855,7 @@ function bookFromDiagnostic() {
   goToStep(1);
   const bookingSec = document.getElementById('bookingSection');
   if (bookingSec) {
-    bookingSec.scrollIntoView({ behavior: 'smooth' });
+    bookingSec.scrollIntoView({ behavior: 'auto' });
   }
 }
 
@@ -2002,7 +2005,7 @@ function bookFromRateCard(serviceName, price) {
   goToStep(1);
   const bookingSec = document.getElementById('bookingSection');
   if (bookingSec) {
-    bookingSec.scrollIntoView({ behavior: 'smooth' });
+    bookingSec.scrollIntoView({ behavior: 'auto' });
   }
 }
 
@@ -2010,6 +2013,6 @@ function scrollToBooking() {
   goToStep(1);
   const bookingSec = document.getElementById('bookingSection');
   if (bookingSec) {
-    bookingSec.scrollIntoView({ behavior: 'smooth' });
+    bookingSec.scrollIntoView({ behavior: 'auto' });
   }
 }
