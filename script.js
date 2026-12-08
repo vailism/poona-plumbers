@@ -1565,7 +1565,10 @@ function setLanguage(lang) {
   const rateCardTitle = document.getElementById('rateCardHeaderTitle');
   const rateCardSub = document.getElementById('rateCardHeaderSub');
 
-  if (heroHeading) heroHeading.textContent = data.heroHeading;
+  if (heroHeading) {
+    if (lang === 'en' && heroHeading.dataset.enHtml) heroHeading.innerHTML = heroHeading.dataset.enHtml;
+    else heroHeading.textContent = data.heroHeading;
+  }
   if (heroSubtitle) heroSubtitle.textContent = data.heroSubtitle;
 
   const modeStdBtn = document.getElementById('modeStandardBtn');
