@@ -4351,3 +4351,30 @@ button.progress-step-item { background: transparent; text-align: left; border: 0
   .nav-item-link { font-size: .8rem; }
   #popularServicesSection .section-header-row .hero-search-wrapper { width: min(100%, 360px); }
 }
+
+/* Workshop journal visual identity */
+:root { --accent-copper: #a9714f; }
+body { background: #f6f4ee; }
+.navbar, .navbar.scrolled { background: #f6f4ee; border-bottom: 1px solid #d4cbbd; }
+.navbar .brand-wrapper img { border-radius: 0 !important; outline: 1px solid #a9714f66; outline-offset: 3px; }
+.navbar .brand-tag { letter-spacing: .18em; }
+.hero-uc { position: relative; overflow: hidden; background: #1b1d19; }
+.hero-uc::before { content: ""; position: absolute; inset: 0 0 0 48%; pointer-events: none; background: repeating-linear-gradient(0deg,transparent 0 69px,#ffffff08 70px),repeating-linear-gradient(90deg,transparent 0 69px,#ffffff08 70px); mask-image: linear-gradient(90deg,transparent,#000 45%); }
+.hero-uc-grid { position: relative; }
+.hero-uc-grid > div:first-child { position: relative; z-index: 1; }
+.hero-kicker { display: flex; align-items: center; gap: 9px; margin: 0 0 20px; color: #d3b092; font-size: .68rem; font-weight: 700; letter-spacing: .17em; }
+.hero-kicker > span { color: #d3b092; font-size: 1rem; }
+.hero-heading { max-width: 10ch; font-size: clamp(3.35rem,6vw,6rem); line-height: .98; letter-spacing: -.065em; }
+.hero-city { color: #d3b092; font-family: Baskerville,Georgia,serif; font-weight: 400; font-style: italic; letter-spacing: -.06em; }
+.hero-heading-tail { display: block; margin-top: .2em; color: #deded4; font-size: .52em; line-height: 1.13; letter-spacing: -.045em; }
+.hero-visual-box { margin: clamp(22px,4vw,56px) 0; outline: 1px solid #c3987066; outline-offset: -12px; }
+.hero-visual-box img { object-position: 54% center; filter: saturate(.62) contrast(1.04); }
+.hero-image-index { position:absolute;z-index:2;top:29px;left:29px;color:white;font-size:.68rem;letter-spacing:.16em;font-weight:700; }
+.hero-image-index span { color:#d3b092;padding:0 3px; }
+.work-caption { padding-inline:36px; }
+.hero-context .service-mode-toggle { border-color:#77736d; }
+.section-urban-grey,#popularServicesSection,#photoEstimateSection { background:#efede6; }
+#bookingSection { background:linear-gradient(135deg,#e8e4d9,#f1efe9 70%); }
+.booking-section-wrapper { border-color:#cfcabd; }
+@media(max-width:768px){.hero-uc::before{inset-left:0;opacity:.55}.hero-kicker{margin-bottom:13px}.hero-heading{max-width:10ch;font-size:clamp(3.1rem,11vw,4.3rem)}.hero-heading-tail{font-size:.53em}.hero-visual-box{margin:0;outline-offset:-8px}.hero-image-index{top:15px;left:15px}.work-caption{padding-inline:16px}}
+@media(prefers-reduced-motion:no-preference){.hero-kicker>span{display:inline-block;animation:pp-mark-turn 18s linear infinite}@keyframes pp-mark-turn{to{transform:rotate(360deg)}}}
